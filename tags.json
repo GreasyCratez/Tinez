@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "tinez",
+  "kind": "instrument",
+  "style": "keys-organ",
+  "family": "Synth",
+  "tags": [
+    "electric-piano",
+    "keys",
+    "physical-modeling",
+    "polyphonic",
+    "lo-fi",
+    "chorus",
+    "rotary",
+    "tremolo"
+  ],
+  "clap": [
+    "instrument",
+    "synthesizer",
+    "stereo"
+  ],
+  "vst3": "Instrument|Synth"
+}

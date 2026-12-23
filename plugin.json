@@ -1,0 +1,18 @@
+{
+  "name": "Tinez",
+  "manufacturer": "GreasyCratez",
+  "author": "GreasyCratez",
+  "version": "0.1.1",
+  "sdk-version": "1.2",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "Tinz",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/tinez-arm32.so",
+  "file64": "VST/tinez-arm64.so",
+  "description": "Electric piano that turns smoothly from tine to reed. Every note is one vibrating bar heard by two pickups, so the Morph knob changes one piano into the other instead of fading between two. Morph can follow your touch, the keyboard or time. Hammer, tone bar, solder and pickup controls for both pianos, age and irregular keys, a second twin piano, a soft glow pad, amp and speaker, three-band grit, wah, phaser, five choruses, four tremolos, a rotary speaker, tape and record lo-fi, echo and room.",
+  "url": "https://greasy.wtf/cratez",
+  "license": "MIT"
+}
