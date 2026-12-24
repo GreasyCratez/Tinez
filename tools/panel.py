@@ -5,7 +5,7 @@ column of each parameter, and src/tz_params.h for the engine. tools/make_skin.py
 """
 import json, pathlib
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 UID = "Tinz"
 DESCRIPTION = ("Electric piano that turns smoothly from tine to reed. Every note is one vibrating bar heard by two pickups, "
                "so the Morph knob changes one piano into the other instead of fading between two. Morph can follow your "

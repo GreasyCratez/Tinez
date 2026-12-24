@@ -268,15 +268,42 @@ static void speed() {
     time("worst case: 32 bars and every effect");
 }
 // probe [part ...] [--wav]: the parts do not depend on each other, so they can run side by side (speed last, alone)
+// The first note after a load against the same note later: does it come in at its full level, or fade in? `soon`: it arrives in the
+// very first block, before a silent one could settle anything. Peak of the first 12 ms and level of the first 3 ms, in dB.
+template <class F> static void firstNote(const char* name, int note, F setup) {
+    for (bool soon : {false, true}) {
+        double peak[2] = {}, sum[2] = {};
+        fresh(0); setup();
+        if (!soon) run(0.5);
+        for (int k = 0; k < 2; k++) {
+            block(128, {E::noteOn(0, note, 100)});
+            for (int b = 0; b < 4; b++) {
+                for (int i = 0; i < 128; i++) { peak[k] = std::max(peak[k], double(std::fabs(L[i]))); if (b == 0) sum[k] += double(L[i]) * L[i]; }
+                block(128);
+            }
+            block(128, {E::noteOff(0, note)}); run(4);
+        }
+        const double p = 20 * std::log10(peak[0] / peak[1]), e = 10 * std::log10((sum[0] + 1e-20) / (sum[1] + 1e-20));
+        std::printf("first note, %-22s %s: peak %+5.1f dB, first 3 ms %+5.1f dB against the second\n", name, soon ? "at once    " : "after 0.5 s", p, e);
+        if (!std::getenv("MEASURE")) check(std::fabs(p) < 1.5, "the first note does not fade in");
+    }
+}
+static void firstNotes() {
+    firstNote("as it comes, tine", 45, [] { setp(krmix, 0); setp(kmorph, 0); });
+    firstNote("as it comes, reed", 45, [] { setp(krmix, 0); setp(kmorph, 100); });
+    firstNote("Squeeze 100", 45, [] { setp(krmix, 0); setp(ksqueeze, 100); });
+    firstNote("Drive 100", 45, [] { setp(krmix, 0); setp(kdrive, 100); });
+}
 int main(int argc, char** argv) {
     bool save = false; std::vector<std::string> want;
     for (int i = 1; i < argc; i++) if (!std::strcmp(argv[i], "--wav")) save = true; else want.push_back(argv[i]);
     auto on = [&](const char* n) { return want.empty() || std::find(want.begin(), want.end(), n) != want.end(); };
     plugin = new Tinez();
-    if (on("piano")) { tuning(); harmonics(); morphing(); decays(); folding(); }
+    if (on("piano")) { tuning(); harmonics(); morphing(); decays(); folding(); firstNotes(); }
     if (on("parts")) parts();
     if (on("bank")) bank(save);
     if (on("stress")) stress();
+    if (!want.empty() && on("first")) firstNotes();
     if (on("speed")) speed();
     std::printf("probe: all checks passed\n");
     return 0;

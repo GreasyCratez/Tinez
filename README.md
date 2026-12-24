@@ -1,8 +1,8 @@
-# GreasyCratez Tinez 0.1.1
+# GreasyCratez Tinez 0.1.2
 
 ![Tinez](docs/screenshots/tinez.png)
 
-Standalone instrument • own skin • standard MIDI • version 0.1.1, 22 December 2026
+Standalone instrument • own skin • standard MIDI • version 0.1.2, 23 December 2026
 
 An electric piano for Akai MPC standalones that turns smoothly from **tine** (a steel rod under a brass bar, sung into
 a magnet) to **reed** (a flat steel tongue between two plates). It is made to sit beside Drawbarz.
@@ -21,7 +21,7 @@ to right Morph, up and down Bark; each small wave on it is worked out from the e
 
 ## Status (honest)
 
-- **Released: 0.1.1, tested on an MPC Key 61 (MPC OS 3.11).** Not tried on a 64-bit MPC.
+- **0.1.2 was tested on an MPC Key 61 (MPC OS 3.11.0.12)** (`tested.json`). Not tried on a 64-bit MPC.
 - **Built and tested on the PC** (2026-12-22): engine probe (in tune within 3 cents at Morph 0, 50 and 100; the same
   loudness across the Morph within 1 dB; sweeping Morph under a held note does not click; every knob changes the sound;
   pedal holds and releases; every program finite, bounded, balanced and silent after release; a random stress run at
@@ -91,6 +91,7 @@ All DSP is our own; no code, tables or samples from anyone else.
 
 ## Changes
 
+- **0.1.2** (2026-12-23): the first note after a load no longer fades in; it now starts at its full level. Nothing else in the sound or the knobs changed. Tested on the MPC Key 61.
 - **0.1.1** (2026-12-22): first release.
 
 ## Contact
